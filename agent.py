@@ -11,6 +11,7 @@ from typing import Any, Protocol
 from lm_client import LMStudioClient, LMStudioError
 from tools import TOOL_SCHEMAS, WorkspaceTools
 
+# Instructions
 SYSTEM_PROMPT = """You are a helpful local coding agent.
 You operate strictly inside the user's current workspace directory.
 Use the provided tools to inspect files, write or edit code, and run commands.
@@ -50,10 +51,12 @@ class CodingAgent:
 
     def reset(self) -> None:
         """Reset conversation history to the initial system prompt."""
+        # Instructions (more like labelling)
         self.messages = [{"role": "system", "content": SYSTEM_PROMPT}]
 
     def run_turn(self, user_prompt: str) -> str:
         """Send a user prompt and run the tool loop until a final response."""
+        # Instructions (more like labelling)
         self.messages.append({"role": "user", "content": user_prompt})
 
         for _ in range(self.max_steps):
@@ -62,6 +65,7 @@ class CodingAgent:
                 "role": assistant_msg.get("role", "assistant"),
                 "content": assistant_msg.get("content") or "",
             }
+            # Tooling
             tool_calls = assistant_msg.get("tool_calls") or []
             if tool_calls:
                 stored_msg["tool_calls"] = tool_calls
@@ -168,7 +172,9 @@ def main(argv: list[str] | None = None) -> int:
         temperature=args.temperature,
         timeout=args.timeout,
     )
+    # Tooling
     tools = WorkspaceTools(workspace_root=workspace_root)
+    # Model
     agent = CodingAgent(
         client=client,
         tools=tools,

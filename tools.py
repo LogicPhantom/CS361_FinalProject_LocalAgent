@@ -17,6 +17,7 @@ from sandbox import (
 
 MAX_OUTPUT_CHARS = 12_000
 
+#Tooling
 TOOL_SCHEMAS: list[dict[str, Any]] = [
     {
         "type": "function",
@@ -135,6 +136,7 @@ def _truncate(text: str, limit: int = MAX_OUTPUT_CHARS) -> str:
     return text[:limit] + f"\n... [truncated {len(text) - limit} chars]"
 
 
+# Using tooling
 class WorkspaceTools:
     """Executes agent tool calls confined to ``workspace_root``."""
 
